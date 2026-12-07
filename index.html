@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Nusantara Jaya – Cabang Bandung, Banten, dan Denpasar</title>
+<meta name="description" content="Hotel Nusantara Jaya punya tiga cabang: Bandung, Banten, dan Denpasar. Kamar bersih, sarapan khas Nusantara, pesan langsung lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hijau:#0E3B3A; --hijau-2:#16524F; --kapur:#F5F6F1; --emas:#B8923A;
+  --tinta:#17201F; --abu:#5C6866; --garis:#D9DDD6; --putih:#fff;
+  --judul:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --isi:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--isi);color:var(--tinta);background:var(--kapur);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--judul);line-height:1.1;letter-spacing:-.01em}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--hijau);color:var(--putih)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-family:var(--judul);font-weight:800;font-size:1.2rem;text-decoration:none}
+.logo span{color:var(--emas)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+
+/* Hero dengan pola kawung */
+.hero{position:relative;background:var(--hijau);color:var(--putih);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.14;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B8923A' stroke-width='1.5'%3E%3Ccircle cx='20' cy='0' r='20'/%3E%3Ccircle cx='60' cy='0' r='20'/%3E%3Ccircle cx='0' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='80' cy='40' r='20'/%3E%3Ccircle cx='20' cy='80' r='20'/%3E%3Ccircle cx='60' cy='80' r='20'/%3E%3C/g%3E%3C/svg%3E")}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:84px 0 96px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800}
+.hero p.lead{margin-top:20px;max-width:46ch;font-size:1.15rem;color:#D6E3E0}
+.hero .bintang{margin-top:22px;color:var(--emas);font-weight:600}
+
+/* Form cek ketersediaan */
+.cek{background:var(--kapur);color:var(--tinta);border-radius:6px;padding:28px;border-top:6px solid var(--emas)}
+.cek h2{font-size:1.4rem;margin-bottom:16px}
+.cek label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+.cek input,.cek select{width:100%;padding:11px 12px;font:inherit;border:1px solid var(--garis);border-radius:4px;background:var(--putih)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tombol{display:inline-block;margin-top:20px;width:100%;padding:14px 18px;border:0;border-radius:4px;background:var(--hijau);color:var(--putih);font:700 1rem var(--judul);cursor:pointer;text-align:center;text-decoration:none}
+.tombol:hover{background:var(--hijau-2)}
+.pesan{margin-top:10px;min-height:1.4em;font-size:.9rem;color:#9B2C2C}
+
+/* Section umum */
+section{padding:80px 0}
+.judul-sec{max-width:40ch;margin-bottom:40px}
+.judul-sec h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.judul-sec p{margin-top:12px;color:var(--abu)}
+
+/* Cabang */
+.cabang{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cab{background:var(--putih);border:1px solid var(--garis);border-left:6px solid var(--emas);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.cab h3{font-size:1.5rem;color:var(--hijau)}
+.cab p{color:var(--abu);font-size:.97rem}
+.cab dl{display:grid;gap:8px;font-size:.95rem;margin-top:4px}
+.cab dt{font-weight:700;font-family:var(--judul);font-size:.9rem}
+.cab dd{color:var(--abu)}
+.aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.aksi .tombol{margin-top:0;width:auto;flex:1 1 auto;padding:11px 14px;font-size:.92rem}
+.aksi .sekunder{background:transparent;color:var(--hijau);border:2px solid var(--hijau)}
+.aksi .sekunder:hover{background:var(--hijau);color:var(--putih)}
+
+/* Kamar */
+.kamar{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kartu{background:var(--putih);border:1px solid var(--garis);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.foto{height:150px;display:flex;align-items:flex-end;padding:14px 18px;color:var(--putih);font:700 1.3rem var(--judul)}
+.f1{background:linear-gradient(135deg,#16524F,#0E3B3A)}
+.f2{background:linear-gradient(135deg,#8C6B26,#5B4417)}
+.f3{background:linear-gradient(135deg,#2B3A55,#151D2E)}
+.kartu .isi{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kartu ul{list-style:none;color:var(--abu);font-size:.95rem}
+.kartu li+li{margin-top:4px}
+.harga{margin-top:auto;padding-top:12px;border-top:1px solid var(--garis);font-size:.9rem;color:var(--abu)}
+.harga strong{display:block;font:800 1.5rem var(--judul);color:var(--hijau)}
+
+/* Fasilitas */
+.fasilitas{background:var(--putih);border-block:1px solid var(--garis)}
+.fas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 32px}
+.fas-grid h3{font-size:1.15rem;margin-bottom:6px}
+.fas-grid p{color:var(--abu);font-size:.97rem}
+
+/* Kontak */
+.kontak{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.kontak dl{display:grid;gap:18px}
+.kontak dt{font-weight:700;font-family:var(--judul)}
+.kontak dd{color:var(--abu)}
+.peta{background:var(--hijau);color:var(--putih);border-radius:6px;padding:32px}
+.peta h3{font-size:1.4rem;margin-bottom:10px}
+.peta p{color:#D6E3E0}
+.peta .tombol{background:var(--emas);color:var(--tinta)}
+.peta .tombol:hover{background:#CBA347}
+
+footer{background:var(--tinta);color:#B9C2C0;padding:28px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero .wrap,.kontak{grid-template-columns:1fr}
+  .kamar,.fas-grid,.cabang{grid-template-columns:1fr}
+  .hero .wrap{padding:56px 0 64px}
+  section{padding:56px 0}
+  nav{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#atas">Nusantara <span>Jaya</span></a>
+    <nav aria-label="Menu utama">
+      <a href="#cabang">Cabang</a>
+      <a href="#kamar">Kamar</a>
+      <a href="#fasilitas">Fasilitas</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Menginap tenang, rasa pulang ke rumah.</h1>
+        <p class="lead">Hotel Nusantara Jaya menyambut Anda dengan kamar bersih, sarapan khas Nusantara, dan pelayanan yang ramah sejak malam pertama.</p>
+        <p class="bintang">Hotel bintang 3 &bull; Check-in 14.00 &bull; Check-out 12.00</p>
+      </div>
+
+      <form class="cek" id="formCek" novalidate>
+        <h2>Cek kamar kosong</h2>
+        <div class="dua">
+          <div>
+            <label for="masuk">Check-in</label>
+            <input type="date" id="masuk" required>
+          </div>
+          <div>
+            <label for="keluar">Check-out</label>
+            <input type="date" id="keluar" required>
+          </div>
+        </div>
+        <div class="dua">
+          <div>
+            <label for="tamu">Jumlah tamu</label>
+            <select id="tamu">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+          <div>
+            <label for="tipe">Tipe kamar</label>
+            <select id="tipe">
+              <option>Standar</option><option>Deluxe</option><option>Suite Keluarga</option>
+            </select>
+          </div>
+        </div>
+        <label for="cabang">Cabang</label>
+        <select id="cabang">
+          <option value="bandung">Bandung</option>
+          <option value="banten">Banten</option>
+          <option value="denpasar">Denpasar</option>
+        </select>
+        <button class="tombol" type="submit">Tanya ketersediaan via WhatsApp</button>
+        <p class="pesan" id="pesan" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <section id="cabang">
+    <div class="wrap">
+      <div class="judul-sec">
+        <h2>Tiga cabang, satu standar pelayanan</h2>
+        <p>Pilih cabang terdekat. Setiap cabang punya resepsionis dan nomor WhatsApp sendiri.</p>
+      </div>
+      <div class="cabang">
+        <article class="cab">
+          <h3>Bandung</h3>
+          <p>Udara sejuk dan dekat pusat kuliner serta belanja.</p>
+          <dl>
+            <div><dt>Alamat</dt><dd>Jl. Contoh No. 10, Bandung, Jawa Barat</dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281234567801" target="_blank" rel="noopener">+62 812-3456-7801</a></dd></div>
+          </dl>
+          <div class="aksi">
+            <a class="tombol pilih" href="#atas" data-cabang="bandung">Cek kamar di sini</a>
+            <a class="tombol sekunder" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Nusantara+Jaya+Bandung" target="_blank" rel="noopener">Lihat peta</a>
+          </div>
+        </article>
+        <article class="cab">
+          <h3>Banten</h3>
+          <p>Akses mudah dari Jakarta dan Bandara Soekarno-Hatta.</p>
+          <dl>
+            <div><dt>Alamat</dt><dd>Jl. Contoh No. 20, Banten</dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281234567802" target="_blank" rel="noopener">+62 812-3456-7802</a></dd></div>
+          </dl>
+          <div class="aksi">
+            <a class="tombol pilih" href="#atas" data-cabang="banten">Cek kamar di sini</a>
+            <a class="tombol sekunder" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Nusantara+Jaya+Banten" target="_blank" rel="noopener">Lihat peta</a>
+          </div>
+        </article>
+        <article class="cab">
+          <h3>Denpasar</h3>
+          <p>Di pusat kota Bali, mudah menuju pantai dan bandara.</p>
+          <dl>
+            <div><dt>Alamat</dt><dd>Jl. Contoh No. 30, Denpasar, Bali</dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281234567803" target="_blank" rel="noopener">+62 812-3456-7803</a></dd></div>
+          </dl>
+          <div class="aksi">
+            <a class="tombol pilih" href="#atas" data-cabang="denpasar">Cek kamar di sini</a>
+            <a class="tombol sekunder" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Nusantara+Jaya+Denpasar" target="_blank" rel="noopener">Lihat peta</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="kamar">
+    <div class="wrap">
+      <div class="judul-sec">
+        <h2>Tiga pilihan kamar untuk setiap perjalanan</h2>
+        <p>Semua kamar di ketiga cabang dilengkapi AC, Wi-Fi gratis, dan kamar mandi dengan air panas. Harga dapat berbeda per cabang.</p>
+      </div>
+      <div class="kamar">
+        <article class="kartu">
+          <div class="foto f1">Standar</div>
+          <div class="isi">
+            <ul>
+              <li>Tempat tidur double atau twin</li>
+              <li>Luas 24 m&sup2;, untuk 1&ndash;2 tamu</li>
+              <li>TV layar datar</li>
+            </ul>
+            <p class="harga"><strong>Rp 450.000</strong>per malam, termasuk sarapan</p>
+          </div>
+        </article>
+        <article class="kartu">
+          <div class="foto f2">Deluxe</div>
+          <div class="isi">
+            <ul>
+              <li>Tempat tidur king, sofa, dan meja kerja</li>
+              <li>Luas 32 m&sup2;, balkon menghadap taman</li>
+              <li>Minibar dan pembuat kopi</li>
+            </ul>
+            <p class="harga"><strong>Rp 650.000</strong>per malam, termasuk sarapan</p>
+          </div>
+        </article>
+        <article class="kartu">
+          <div class="foto f3">Suite Keluarga</div>
+          <div class="isi">
+            <ul>
+              <li>Dua kamar tidur dan ruang keluarga</li>
+              <li>Luas 56 m&sup2;, untuk 4 tamu</li>
+              <li>Dapur kecil dan area makan</li>
+            </ul>
+            <p class="harga"><strong>Rp 1.150.000</strong>per malam, termasuk sarapan</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fasilitas" id="fasilitas">
+    <div class="wrap">
+      <div class="judul-sec">
+        <h2>Yang Anda dapat selama menginap</h2>
+      </div>
+      <div class="fas-grid">
+        <div><h3>Sarapan Nusantara</h3><p>Nasi uduk, soto, bubur ayam, dan roti. Disajikan setiap hari pukul 06.00&ndash;10.00.</p></div>
+        <div><h3>Kolam renang</h3><p>Buka pukul 07.00&ndash;20.00, dengan handuk dan kursi santai.</p></div>
+        <div><h3>Wi-Fi cepat</h3><p>Gratis di seluruh kamar dan area publik.</p></div>
+        <div><h3>Ruang pertemuan</h3><p>Muat hingga 80 orang, lengkap dengan proyektor dan layanan katering.</p></div>
+        <div><h3>Antar-jemput bandara</h3><p>Tersedia dengan pemesanan minimal satu hari sebelumnya.</p></div>
+        <div><h3>Resepsionis 24 jam</h3><p>Kami siap membantu kapan pun Anda tiba.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap kontak">
+      <div>
+        <div class="judul-sec" style="margin-bottom:28px">
+          <h2>Hubungi kami</h2>
+        </div>
+        <dl>
+          <div><dt>Cabang</dt><dd>Bandung, Banten, dan Denpasar. Alamat lengkap ada di bagian Cabang.</dd></div>
+          <div><dt>Telepon</dt><dd><a href="tel:+6281234567890">+62 812-3456-7890</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:reservasi@nusantarajaya.example">reservasi@nusantarajaya.example</a></dd></div>
+        </dl>
+      </div>
+      <div class="peta">
+        <h3>Pesan langsung, tanpa perantara</h3>
+        <p>Pilih cabang, lalu kirim pertanyaan Anda ke resepsionis cabang tersebut lewat WhatsApp.</p>
+        <a class="tombol" href="#cabang">Pilih cabang</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="tahun">2026</span> Hotel Nusantara Jaya</span>
+    <span>Semua hak dilindungi.</span>
+  </div>
+</footer>
+
+<script>
+  // Data cabang. Nomor WhatsApp dalam format internasional, tanpa + atau 0 di depan.
+  var CABANG = {
+    bandung:  { nama: "Bandung",  wa: "6281234567801" },
+    banten:   { nama: "Banten",   wa: "6281234567802" },
+    denpasar: { nama: "Denpasar", wa: "6281234567803" }
+  };
+
+  document.getElementById("tahun").textContent = new Date().getFullYear();
+
+  var masuk = document.getElementById("masuk");
+  var keluar = document.getElementById("keluar");
+  var pesan = document.getElementById("pesan");
+
+  function iso(d){ return d.toISOString().slice(0,10); }
+  var hariIni = new Date();
+  masuk.min = iso(hariIni);
+  keluar.min = iso(hariIni);
+
+  masuk.addEventListener("change", function(){
+    if (masuk.value) {
+      var besok = new Date(masuk.value);
+      besok.setDate(besok.getDate() + 1);
+      keluar.min = iso(besok);
+      if (keluar.value && keluar.value <= masuk.value) keluar.value = "";
+    }
+  });
+
+  function tanggalIndo(s){
+    return new Date(s + "T00:00:00").toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
+  }
+
+  document.getElementById("formCek").addEventListener("submit", function(e){
+    e.preventDefault();
+    pesan.textContent = "";
+    if (!masuk.value || !keluar.value) {
+      pesan.textContent = "Isi tanggal check-in dan check-out terlebih dahulu.";
+      return;
+    }
+    if (keluar.value <= masuk.value) {
+      pesan.textContent = "Tanggal check-out harus setelah check-in.";
+      return;
+    }
+    var malam = Math.round((new Date(keluar.value) - new Date(masuk.value)) / 86400000);
+    var cb = CABANG[document.getElementById("cabang").value];
+    var teks = "Halo Hotel Nusantara Jaya cabang " + cb.nama + ", saya ingin menanyakan ketersediaan kamar " +
+      document.getElementById("tipe").value + " untuk " +
+      document.getElementById("tamu").value + " tamu, check-in " + tanggalIndo(masuk.value) +
+      ", check-out " + tanggalIndo(keluar.value) + " (" + malam + " malam). Terima kasih.";
+    window.open("https://wa.me/" + cb.wa + "?text=" + encodeURIComponent(teks), "_blank", "noopener");
+  });
+
+  // Tombol "Cek kamar di sini" mengisi pilihan cabang di form
+  document.querySelectorAll(".pilih").forEach(function(a){
+    a.addEventListener("click", function(){
+      document.getElementById("cabang").value = a.dataset.cabang;
+    });
+  });
+</script>
+</body>
+</html>
